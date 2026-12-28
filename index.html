@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حمّلها | مركز تحميل التطبيقات</title>
+<meta name="claude:search" content="An Arabic right-to-left app download website in a bold neo-brutalist style with thick borders and bright colors. It has home, apps and about pages, app search and category filters, and display settings for theme, accent color and text size. The apps are placeholders.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="glass"><span class="logo"><span><b>حمّلها</b><button id="dev" type="button" aria-label="المطوّر"></button></span></span><span><a href="#home">الرئيسية</a><a href="#apps">التحميل</a><a href="#archive">الأرشيف</a><a href="#about">حول الموقع</a></span></nav>
+
+<main>
+<section class="page" id="p-home">
+  <div class="hero glass">
+    <h1>عالم تطبيقاتك<br>يبدأ من هنا</h1>
+    <p>مكان مرتب تلاقي فيه التطبيقات حسب نوعها، وتختار اللي يناسبك على راحتك.</p>
+    <a class="btn" href="#apps">استكشف التطبيقات</a>
+    <a class="btn ghost" href="#about">اعرف أكتر</a>
+  </div>
+  <div class="cards">
+    <div class="card glass"><h3>بحث سريع</h3><p>اكتب اسم التطبيق ويظهرلك على طول.</p></div>
+    <div class="card glass"><h3>تصنيفات واضحة</h3><p>إسلاميات وأدوات، كل نوع لوحده.</p></div>
+    <div class="card glass"><h3>على أي شاشة</h3><p>التصميم مظبوط على الموبايل والكمبيوتر.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-apps">
+  <h2>التحميل</h2>
+  <input class="glass" id="search" type="search" placeholder="ابحث عن تطبيق..." aria-label="ابحث عن تطبيق">
+  <div id="tabs"></div>
+  <div class="cards" id="list"></div>
+</section>
+
+<section class="page" id="p-archive">
+  <h2>الأرشيف</h2>
+  <div id="files"></div>
+</section>
+
+<section class="page" id="p-about">
+  <h2>حول الموقع</h2>
+  <div class="card glass"><h3>إحنا مين؟</h3><p>«حمّلها» موقع بيجمع التطبيقات في مكان واحد بشكل منظم وسهل.</p></div>
+  <details class="card glass" style="margin-top:22px"><summary>⚙️ الإعدادات</summary>
+    <div class="set"><strong>المظهر</strong><button class="btn ghost" data-k="theme" data-v="light">فاتح</button><button class="btn ghost" data-k="theme" data-v="dark">داكن</button></div>
+    <div class="set"><strong>لون الموقع</strong><button class="btn ghost" data-k="accent" data-v="#ffd23f">أصفر</button><button class="btn ghost" data-k="accent" data-v="#7ee0a8">أخضر</button><button class="btn ghost" data-k="accent" data-v="#ff9ec4">وردي</button></div>
+    <div class="set"><strong>حجم الخط</strong><button class="btn ghost" data-k="fs" data-v="16px">عادي</button><button class="btn ghost" data-k="fs" data-v="19px">كبير</button></div>
+    <div class="set"><strong>شكل الحواف</strong><button class="btn ghost" data-k="r" data-v="12px">ناعمة</button><button class="btn ghost" data-k="r" data-v="0px">حادة</button></div>
+    <div class="set"><strong>نوع الخط</strong><button class="btn ghost" data-k="font" data-v="Cairo">Cairo</button><button class="btn ghost" data-k="font" data-v="Tahoma">Tahoma</button></div>
+    <div class="set"><strong>عرض التطبيقات</strong><button class="btn ghost" data-k="view" data-v="grid">شبكة</button><button class="btn ghost" data-k="view" data-v="list">قائمة</button></div>
+    <div class="set"><button class="btn" id="reset">رجّع الإعدادات الأصلية</button></div>
+  </details>
+  <div class="cards">
+    <div class="card glass"><h3>طريقة التحميل</h3><ol><li>ادخل صفحة التحميل.</li><li>اختار التطبيق ودوس «تحميل».</li><li>افتح الملف وثبّته.</li></ol></div>
+    <div class="card glass"><h3>تواصل معانا</h3><p>هنضيف هنا الإيميل وحسابات السوشيال.</p></div>
+  </div>
+</section>
+</main>
+<footer>حمّلها © 2026</footer>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="vault" class="glass">
+  <form id="login">
+    <h3>🔒 الخزنة</h3>
+    <input class="glass" id="pw" type="password" placeholder="كلمة السر" aria-label="كلمة السر" required>
+    <button class="btn">فتح</button>
+  </form>
+  <div id="inside" hidden>
+    <h3>الأرشيف المخفي</h3>
+    <div class="file"><span><b dir="ltr">tahmeel.zip</b></span><a class="btn" href="files/hidden/tahmeel.zip" download>تحميل</a></div>
+    <details><summary>تغيير كلمة السر</summary>
+      <form id="change">
+        <input class="glass" id="old" type="password" placeholder="الحالية" aria-label="الحالية" required>
+        <input class="glass" id="new1" type="password" placeholder="الجديدة (4 حروف على الأقل)" aria-label="الجديدة" minlength="4" required>
+        <input class="glass" id="new2" type="password" placeholder="أعد كتابة الجديدة" aria-label="تأكيد الجديدة" required>
+        <button class="btn">حفظ</button>
+      </form>
+    </details>
+  </div>
+  <p id="vmsg" role="status"></p>
+  <button class="btn ghost" id="vclose" type="button">قفل</button>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
