@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حمّلها | مركز تحميل التطبيقات</title>
+<meta name="claude:search" content="An Arabic right-to-left app download website in a bold neo-brutalist style with thick borders and bright colors. It has home, apps and about pages, app search and category filters, and display settings for theme, accent color and text size. The apps are placeholders.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="wrap">
+<nav class="glass"><span class="logo"><b>حمّلها</b></span><span><a href="#home">الرئيسية</a><a href="#apps">التحميل</a><a href="#archive">الأرشيف</a><a href="#about">حول الموقع</a><a href="#account">حسابي</a><a href="#dev" id="nav-dev" hidden>المطوّر</a></span></nav>
+
+<main>
+<section class="page" id="p-home">
+  <div class="hero glass">
+    <h1 id="site-hero-title">عالم تطبيقاتك<br>يبدأ من هنا</h1>
+    <p id="site-hero-desc">مكان مرتب تلاقي فيه التطبيقات حسب نوعها، وتختار اللي يناسبك على راحتك.</p>
+    <a class="btn" href="#apps">استكشف التطبيقات</a>
+    <a class="btn ghost" href="#about">اعرف أكتر</a>
+  </div>
+  <div class="cards">
+    <div class="card glass"><h3>بحث سريع</h3><p>اكتب اسم التطبيق ويظهرلك على طول.</p></div>
+    <div class="card glass"><h3>لكل جهاز نسخته</h3><p>Android و macOS، كل واحد لوحده.</p></div>
+    <div class="card glass"><h3>على أي شاشة</h3><p>التصميم مظبوط على الموبايل والكمبيوتر.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-apps">
+  <h2>التحميل</h2>
+  <input class="glass" id="search" type="search" placeholder="ابحث عن تطبيق..." aria-label="ابحث عن تطبيق">
+  <div id="tabs"></div>
+  <div class="cards" id="list"></div>
+</section>
+
+<section class="page" id="p-archive">
+  <h2>الأرشيف</h2>
+  <div id="files"></div>
+</section>
+
+<section class="page" id="p-about">
+  <h2>حول الموقع</h2>
+  <div class="card glass promo" id="site-promo-box">
+    <h3 id="site-promo-title">🛍️ زورنا في موقع الكاشير «اشتريها»</h3>
+    <a class="btn" id="site-promo-link" href="https://eyadhegazi70.github.io/eshtreha/" target="_blank" rel="noopener">زور اشتريها</a>
+  </div>
+  <div class="card glass"><h3>إحنا مين؟</h3><p id="site-about-text">«حمّلها» موقع بيجمع التطبيقات في مكان واحد بشكل منظم وسهل.</p></div>
+  <details class="card glass" id="settings-box" style="margin-top:22px"><summary>⚙️ الإعدادات</summary>
+    <div id="dev-settings-banner" class="dev-banner" hidden>
+      <div>
+        <strong>👨‍💻 أنت مطوّر</strong>
+        <small>تخصيص الموقع وإدارة التطبيقات والملفات متاح في صفحة «المطوّر»</small>
+      </div>
+      <a class="btn ghost" href="#dev">افتح لوحة المطوّر</a>
+    </div>
+
+    <details class="group"><summary>🎨 المظهر والألوان</summary><div class="set"><strong>الوضع</strong><span><button type="button" class="btn ghost" data-k="theme" data-v="light">فاتح</button><button type="button" class="btn ghost" data-k="theme" data-v="dark">داكن</button></span></div><div class="set"><strong>لون الموقع</strong><span><button type="button" class="btn ghost" data-k="accent" data-v="#ffd23f">أصفر</button><button type="button" class="btn ghost" data-k="accent" data-v="#7ee0a8">أخضر</button><button type="button" class="btn ghost" data-k="accent" data-v="#ff9ec4">وردي</button></span></div></details>
+    <details class="group"><summary>🔤 الخط</summary><div class="set"><strong>حجم الخط</strong><span><button type="button" class="btn ghost" data-k="fs" data-v="16px">عادي</button><button type="button" class="btn ghost" data-k="fs" data-v="19px">كبير</button></span></div><div class="set"><strong>نوع الخط</strong><span><button type="button" class="btn ghost" data-k="font" data-v="Cairo">Cairo</button><button type="button" class="btn ghost" data-k="font" data-v="Tahoma">Tahoma</button></span></div></details>
+    <details class="group"><summary>🧩 العرض</summary><div class="set"><strong>شكل الحواف</strong><span><button type="button" class="btn ghost" data-k="r" data-v="12px">ناعمة</button><button type="button" class="btn ghost" data-k="r" data-v="0px">حادة</button></span></div><div class="set"><strong>عرض التطبيقات</strong><span><button type="button" class="btn ghost" data-k="view" data-v="grid">شبكة</button><button type="button" class="btn ghost" data-k="view" data-v="list">قائمة</button></span></div></details>
+    <div class="set"><button type="button" class="btn" id="reset">رجّع الإعدادات الأصلية</button></div>
+  </details>
+  <div class="cards">
+    <div class="card glass"><h3>طريقة التحميل</h3><ol><li>ادخل صفحة التحميل.</li><li>اختار التطبيق ودوس «تحميل».</li><li>افتح الملف وثبّته.</li></ol></div>
+    <div class="card glass"><h3>تواصل معانا</h3><p><a id="site-contact-email" href="mailto:Eyadhegazi70@gmail.com" style="color:inherit;overflow-wrap:anywhere" dir="ltr">Eyadhegazi70@gmail.com</a></p></div>
+  </div>
+</section>
+
+<section class="page" id="p-account">
+  <div class="acc-shell">
+    <aside class="glass acc-side">
+      <span class="acc-pill" id="acc-status-pill">● غير مسجّل</span>
+      <h2 id="acc-side-title">حسابك في حمّلها</h2>
+      <p id="acc-side-desc">سجّل دخولك بسرعة بحساب Google أو بالإيميل، أو كمّل تصفح وتحميل كضيف بدون أي قيود.</p>
+      <ul class="acc-perks">
+        <li><i aria-hidden="true">⚡</i><span>تسجيل دخول سريع وآمن عبر Firebase</span></li>
+        <li><i aria-hidden="true">📦</i><span>تحميل مباشر لكل التطبيقات والأرشيف</span></li>
+        <li><i aria-hidden="true">👤</i><span>وضع ضيف جاهز بدون إنشاء حساب</span></li>
+      </ul>
+    </aside>
+
+    <div class="glass acc-card">
+      <div class="acc-head">
+        <h3 id="acc-title">أهلاً بيك 👋</h3>
+        <p id="acc-sub">سجّل دخولك أو كمّل كضيف</p>
+      </div>
+
+      <div class="acc-body">
+        <div class="acc-tabs" id="atabs" role="tablist">
+          <button type="button" role="tab" id="tab-in" aria-selected="true">تسجيل الدخول</button>
+          <button type="button" role="tab" id="tab-up" aria-selected="false">حساب جديد</button>
+        </div>
+
+        <form id="aform">
+          <label class="acc-label" for="aemail">البريد الإلكتروني</label>
+          <input class="acc-input" id="aemail" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr" required>
+
+          <div class="acc-row">
+            <label class="acc-label" for="apass">كلمة السر</label>
+            <button type="button" class="acc-link" id="areset">نسيت كلمة السر؟</button>
+          </div>
+          <div class="acc-pw-wrap">
+            <input class="acc-input" id="apass" type="password" placeholder="6 حروف على الأقل" autocomplete="current-password" minlength="6" required>
+            <button type="button" class="acc-eye" id="apw-toggle" aria-label="إظهار كلمة السر">إظهار</button>
+          </div>
+
+          <div id="apass-confirm-wrap" hidden>
+            <label class="acc-label acc-mt" for="apass2">تأكيد كلمة السر</label>
+            <div class="acc-pw-wrap">
+              <input class="acc-input" id="apass2" type="password" placeholder="أعد كتابة كلمة السر" autocomplete="new-password" minlength="6">
+              <button type="button" class="acc-eye" id="apw2-toggle" aria-label="إظهار تأكيد كلمة السر">إظهار</button>
+            </div>
+          </div>
+
+          <button class="btn acc-primary" id="asubmit" type="submit">دخول</button>
+
+          <div class="acc-or"><span>أو</span></div>
+
+          <div class="acc-alt-actions">
+            <button class="btn ghost acc-google" type="button" id="agoogle">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>المتابعة بحساب Google</span>
+            </button>
+            <button class="btn ghost acc-guest" type="button" id="aguest">الدخول كضيف</button>
+          </div>
+        </form>
+
+        <form id="aforgot" hidden>
+          <div class="acc-forgot-note">اكتب البريد الإلكتروني المسجّل وهنبعتلك رابط لتغيير كلمة السر فوراً.</div>
+          <label class="acc-label" for="femail">البريد الإلكتروني</label>
+          <input class="acc-input" id="femail" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr" required>
+          <button class="btn acc-primary" type="submit">إرسال رابط الاستعادة</button>
+          <button class="btn ghost acc-primary" type="button" id="fback">رجوع لتسجيل الدخول</button>
+        </form>
+
+        <div id="auser" hidden>
+          <div class="acc-profile">
+            <div class="acc-avatar" id="aavatar">؟</div>
+            <div class="acc-info">
+              <strong id="adisp">مستخدم</strong>
+              <span class="acc-email-chip" id="aname"></span>
+            </div>
+          </div>
+
+          <div id="dev-account-badge" class="dev-badge-mini" hidden>👨‍💻 أنت مطوّر — تقدر تتحكم في الموقع كله من خانة «المطوّر»</div>
+
+          <div class="acc-quick-links">
+            <a class="btn ghost" href="#apps">📱 التطبيقات</a>
+            <a class="btn ghost" href="#archive">📦 الأرشيف</a>
+            <a class="btn ghost" href="#dev" id="acc-go-dev" hidden>👨‍💻 المطوّر</a>
+            <a class="btn ghost" href="#about" id="acc-go-settings">⚙️ الإعدادات</a>
+          </div>
+
+          <button class="btn acc-primary" type="button" id="aguest-auth" hidden>تسجيل الدخول أو إنشاء حساب</button>
+          <button class="btn acc-primary acc-logout" type="button" id="alogout">تسجيل الخروج</button>
+        </div>
+
+        <p id="amsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-dev">
+  <h2>👨‍💻 لوحة المطوّر</h2>
+
+  <div class="card glass" id="dev-locked">
+    <h3>الصفحة دي للمطوّر المعتمد فقط</h3>
+    <p>سجّل دخول بحساب المطوّر من صفحة <strong>حسابي</strong> عشان تفتح أدوات التخصيص وإدارة التطبيقات والملفات.</p>
+    <a class="btn" href="#account" style="margin-top:12px">الانتقال لصفحة حسابي</a>
+  </div>
+
+  <div id="dev-workspace" hidden>
+    <div class="glass dev-hero-bar">
+      <div>
+        <strong>مركز التحكم الشامل في موقع «حمّلها»</strong>
+        <small>إضافة، تعديل، وحذف التطبيقات والأرشيف وتخصيص نصوص وألوان الموقع + رفع مباشر على GitHub Release.</small>
+      </div>
+      <div class="dev-hero-actions">
+        <button type="button" class="btn" id="dev-sync-all">🚀 نشر كل التعديلات على GitHub</button>
+        <button type="button" class="btn ghost" id="dev-copy-full-json">نسخ extras.json</button>
+      </div>
+    </div>
+
+    <div class="dev-subtabs" role="tablist">
+      <button type="button" class="btn" data-devtab="add">➕ إضافة / تعديل</button>
+      <button type="button" class="btn ghost" data-devtab="apps">📱 إدارة التطبيقات</button>
+      <button type="button" class="btn ghost" data-devtab="archive">📦 إدارة الأرشيف</button>
+      <button type="button" class="btn ghost" data-devtab="site">🎨 تخصيص الموقع</button>
+      <button type="button" class="btn ghost" data-devtab="gh">🔑 ربط GitHub</button>
+    </div>
+
+    <p id="dev-msg" role="status"></p>
+
+    <!-- 1. إضافة / تعديل تطبيق أو ملف -->
+    <div class="card glass dev-pane" id="dev-pane-add">
+      <div id="dev-edit-banner" class="dev-edit-banner" hidden>
+        <span id="dev-edit-label">✏️ وضع التعديل</span>
+        <button type="button" class="btn ghost" id="dev-cancel-edit">إلغاء التعديل</button>
+      </div>
+
+      <form id="dev-add-form" class="dev-form">
+        <span class="acc-label">اختار الأماكن اللي يظهر فيها العنصر</span>
+        <div class="dev-places">
+          <label class="dev-place-opt">
+            <input type="checkbox" id="dev-place-apps" checked>
+            <span><strong>صفحة التحميل</strong><small>التطبيقات الرئيسية</small></span>
+          </label>
+          <label class="dev-place-opt">
+            <input type="checkbox" id="dev-place-archive">
+            <span><strong>الأرشيف</strong><small>قائمة الملفات والنسخ</small></span>
+          </label>
+        </div>
+
+        <div id="dev-apps-fields" class="dev-fields">
+          <div class="dev-fields-title">📱 بيانات التطبيق (صفحة التحميل)</div>
+          <div class="dev-grid-2">
+            <div>
+              <label class="acc-label" for="dev-app-os">المنصة</label>
+              <select class="acc-input" id="dev-app-os">
+                <option value="Android">Android</option>
+                <option value="macOS">macOS</option>
+              </select>
+            </div>
+            <div>
+              <label class="acc-label" for="dev-app-cat">التصنيف</label>
+              <input class="acc-input" id="dev-app-cat" type="text" placeholder="مثال: أدوات">
+            </div>
+          </div>
+          <div class="dev-grid-2 acc-mt">
+            <div>
+              <label class="acc-label" for="dev-app-name">اسم التطبيق</label>
+              <input class="acc-input" id="dev-app-name" type="text" placeholder="مثال: تطبيق جديد">
+            </div>
+            <div>
+              <label class="acc-label" for="dev-app-size">الحجم (MB)</label>
+              <input class="acc-input" id="dev-app-size" type="text" placeholder="مثال: 5.2" dir="ltr">
+            </div>
+          </div>
+          <div class="dev-grid-2 acc-mt">
+            <div>
+              <label class="acc-label" for="dev-app-desc">وصف مختصر</label>
+              <input class="acc-input" id="dev-app-desc" type="text" placeholder="وصف سريع يظهر تحت اسم التطبيق">
+            </div>
+            <div>
+              <label class="acc-label" for="dev-app-color">لون الكارت</label>
+              <input class="acc-input dev-color-input" id="dev-app-color" type="color" value="#ffd23f">
+            </div>
+          </div>
+
+          <div class="dev-img-uploader acc-mt">
+            <div class="dev-img-preview" id="dev-img-preview">🖼️</div>
+            <div class="dev-img-controls">
+              <label class="acc-label" for="dev-app-img-file">صورة / أيقونة التطبيق (رفع تلقائي على GitHub Release)</label>
+              <input class="acc-input" id="dev-app-img-file" type="file" accept="image/*">
+              <label class="acc-label acc-mt" for="dev-app-img-url">أو رابط صورة مباشر</label>
+              <input class="acc-input" id="dev-app-img-url" type="url" placeholder="https://.../icon.png" dir="ltr">
+            </div>
+          </div>
+        </div>
+
+        <div id="dev-archive-fields" class="dev-fields" hidden>
+          <div class="dev-fields-title">📦 بيانات الملف (الأرشيف)</div>
+          <div class="dev-grid-2">
+            <div>
+              <label class="acc-label" for="dev-app-group">التطبيق</label>
+              <select class="acc-input" id="dev-app-group">
+                <option value="Athkar">Athkar</option>
+                <option value="PDF Tools">PDF Tools</option>
+                <option value="أخرى">تطبيقات أخرى</option>
+              </select>
+            </div>
+            <div>
+              <label class="acc-label" for="dev-arch-os">المنصة</label>
+              <select class="acc-input" id="dev-arch-os">
+                <option value="Android">Android</option>
+                <option value="iOS">iOS</option>
+                <option value="macOS">macOS</option>
+                <option value="Web">Web</option>
+              </select>
+            </div>
+          </div>
+          <label class="acc-label acc-mt" for="dev-file-label">اسم الملف في الأرشيف</label>
+          <input class="acc-input" id="dev-file-label" type="text" placeholder="مثال: Athkar-v2.apk" dir="ltr">
+        </div>
+
+        <div class="dev-fields">
+          <div class="dev-fields-title">⬇️ ملف التحميل</div>
+          <label class="acc-label" for="dev-file-input">أرفق ملف للرفع تلقائياً على Release</label>
+          <input class="acc-input" id="dev-file-input" type="file">
+          <label class="acc-label acc-mt" for="dev-url">أو حط رابط تحميل مباشر (لو الملف مرفوع بالفعل)</label>
+          <input class="acc-input" id="dev-url" type="url" placeholder="https://github.com/.../releases/download/v1.0/file.apk" dir="ltr">
+        </div>
+
+        <div class="dev-actions">
+          <button type="submit" class="btn" id="dev-publish">حفظ ونشر</button>
+          <button type="button" class="btn ghost" id="dev-reset-form">تفريغ النموذج</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. إدارة التطبيقات (تعديل / حذف) -->
+    <div class="card glass dev-pane" id="dev-pane-apps" hidden>
+      <h3>📱 إدارة تطبيقات صفحة التحميل</h3>
+      <p class="dev-note">تقدر تعدّل أي تطبيق (بما فيها صورته أو اسمه أو رابطه) أو تحذفه من الموقع بالكامل.</p>
+      <div id="dev-apps-mgr" class="dev-mgr-list"></div>
+    </div>
+
+    <!-- 3. إدارة الأرشيف (تعديل / حذف) -->
+    <div class="card glass dev-pane" id="dev-pane-archive" hidden>
+      <h3>📦 إدارة ملفات الأرشيف</h3>
+      <p class="dev-note">تقدر تعدّل اسم أو رابط أو منصة أي ملف في الأرشيف أو تحذفه.</p>
+      <div id="dev-archive-mgr" class="dev-mgr-list"></div>
+    </div>
+
+    <!-- 4. تخصيص الموقع العام -->
+    <div class="card glass dev-pane" id="dev-pane-site" hidden>
+      <h3>🎨 تخصيص نصوص وإعدادات الموقع</h3>
+      <form id="dev-site-form" class="dev-form">
+        <div class="dev-grid-2">
+          <div>
+            <label class="acc-label" for="s-hero-title">عنوان الصفحة الرئيسية</label>
+            <input class="acc-input" id="s-hero-title" type="text" placeholder="عالم تطبيقاتك يبدأ من هنا">
+          </div>
+          <div>
+            <label class="acc-label" for="s-accent">اللون الافتراضي للموقع</label>
+            <input class="acc-input dev-color-input" id="s-accent" type="color" value="#ffd23f">
+          </div>
+        </div>
+        <label class="acc-label acc-mt" for="s-hero-desc">وصف الصفحة الرئيسية</label>
+        <input class="acc-input" id="s-hero-desc" type="text" placeholder="مكان مرتب تلاقي فيه التطبيقات...">
+
+        <label class="acc-label acc-mt" for="s-about">نص «إحنا مين؟»</label>
+        <input class="acc-input" id="s-about" type="text" placeholder="«حمّلها» موقع بيجمع التطبيقات...">
+
+        <div class="dev-grid-2 acc-mt">
+          <div>
+            <label class="acc-label" for="s-promo-title">عنوان بانر الإعلان</label>
+            <input class="acc-input" id="s-promo-title" type="text" placeholder="🛍️ زورنا في موقع الكاشير «اشتريها»">
+          </div>
+          <div>
+            <label class="acc-label" for="s-promo-url">رابط بانر الإعلان</label>
+            <input class="acc-input" id="s-promo-url" type="url" placeholder="https://..." dir="ltr">
+          </div>
+        </div>
+
+        <div class="dev-grid-2 acc-mt">
+          <div>
+            <label class="acc-label" for="s-email">بريد التواصل</label>
+            <input class="acc-input" id="s-email" type="email" placeholder="Eyadhegazi70@gmail.com" dir="ltr">
+          </div>
+          <div>
+            <label class="acc-label" for="s-footer">نص التذييل (Footer)</label>
+            <input class="acc-input" id="s-footer" type="text" placeholder="حمّلها © 2026">
+          </div>
+        </div>
+
+        <div class="dev-actions">
+          <button type="submit" class="btn">حفظ وتطبيق تخصيص الموقع</button>
+          <button type="button" class="btn ghost" id="s-reset">رجّع النصوص الأصلية</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 5. ربط GitHub + الأرشيف المخفي -->
+    <div class="card glass dev-pane" id="dev-pane-gh" hidden>
+      <h3>🔑 ربط حساب GitHub (الرفع التلقائي على Release)</h3>
+      <p class="dev-note">التوكن بيتحفظ على جهازك أنت بس (مش بيترفع على الموقع لحماية حسابك). صلاحية التوكن: <code>Contents: Read and write</code> على الريبو <code>Eyadhegazi70/Tahmella-website</code>.</p>
+
+      <div class="dev-grid-2 acc-mt">
+        <div>
+          <label class="acc-label" for="dev-release-tag">اسم الـ Release (Tag)</label>
+          <input class="acc-input" id="dev-release-tag" type="text" value="v1.0" placeholder="v1.0" dir="ltr">
+        </div>
+        <div>
+          <label class="acc-label" for="dev-gh-token">GitHub Personal Access Token</label>
+          <input class="acc-input" id="dev-gh-token" type="password" placeholder="ghp_... أو github_pat_..." dir="ltr" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="dev-actions">
+        <button type="button" class="btn" id="dev-save-token">حفظ الإعدادات على الجهاز</button>
+        <button type="button" class="btn ghost" id="dev-test-token">اختبار الاتصال بـ GitHub</button>
+      </div>
+
+      <div class="dev-hidden-box acc-mt">
+        <span><b>الأرشيف المخفي:</b> <bdi dir="ltr">tahmeel.zip</bdi></span>
+        <a class="btn" href="https://github.com/Eyadhegazi70/Tahmella-website/releases/download/v1.0/tahmeel.zip" target="_blank" rel="noopener">تحميل</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="site-footer">حمّلها © 2026</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module" src="script.js?v=3"></script>
+</body>
+</html>
